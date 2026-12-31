@@ -1,0 +1,10 @@
+/build/
+/dist/
+*.exe
+*.zip
+*.pfx
+*.p12
+*.key
+*.pem
+.env*
+.vs/
