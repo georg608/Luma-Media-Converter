@@ -1,0 +1,86 @@
+﻿Luma 1.0   |   Media Converter für Windows x64
+================================================
+
+Schnellstart
+
+1. Entpacke den gesamten Ordner und öffne Luma.exe. Der Unterordner bin
+   enthält die benötigten Programme. Es ist keine Installation nötig.
+   Luma nutzt .NET Framework 4.8.
+2. Ziehe Dateien oder einen Ordner auf das Fenster. Bei Ordnern liest
+   Luma nur die oberste Ebene ein. Strg + O öffnet die Dateiauswahl.
+3. Wähle Video, Audio oder Bild und das gewünschte Format. Die Ausgabe
+   gilt für alle Aufträge ohne feste Einstellung.
+4. Über „Ändern“ legst du den Zielordner fest. Standardmäßig liegt jede
+   Ausgabe neben der Quelle. Vorhandene Dateien bleiben erhalten. Bei
+   gleichen Namen ergänzt Luma eine Nummer, zum Beispiel „Film (2).mp4“.
+5. „Konvertieren“ oder Strg + Eingabe startet die Warteschlange.
+   Der Verlauf zeigt fertige Dateien und den verwendeten Encoder.
+   Klicke auf das Ordnersymbol, um eine Ausgabe im Explorer zu markieren.
+   Ein Klick auf eine rote Fehlermeldung öffnet die Details.
+
+Verschiedene Ziele im selben Durchlauf
+
+Wähle die gewünschten Ausgabeoptionen und klicke in der Dateizeile auf
+die Pinnnadel. Diese Datei behält ihre Einstellungen, während du rechts
+die nächste Ausgabe konfigurierst. Ein erneuter Klick löst die Festlegung.
+Über die überlappenden Rechtecke kannst du eine Quelle duplizieren und
+beispielsweise ein MP4 und ein MP3 aus demselben Video erstellen.
+„Leeren“ entfernt nur Einträge aus der Liste.
+Im Menü „Vorgaben“ kannst du deine eigenen Einstellungen speichern.
+
+Praktische Beispiele
+
+• Handyvideo für den PC — Video, MP4, H.264, Balance, Automatisch.
+• Kleine Datei — MP4 mit HEVC und „Kompakt“, bei Bedarf 720p.
+• Nur Musik — Audio, MP3 oder FLAC. Die Quelle benötigt eine Tonspur.
+• Videobild — Bild, PNG oder JPG. Über „Erweiterte Einstellungen“
+  kannst du den Startzeitpunkt in Sekunden angeben, etwa 12,5.
+• Animiertes GIF — GIF, 640 px und 15 fps. Begrenze die Dauer, denn
+  längere Animationen können sehr groß werden.
+• Foto als Video — Wähle das Videoformat und die Standbilddauer.
+• Audio als Video — Luma stellt den Ton als farbige Wellenform dar.
+• Containerwechsel — Mit dem Codec „Kopieren“ bleiben die gewählten
+  Spuren unverändert. Sie müssen ins Zielformat passen. Der Schnitt
+  kann am nächsten geeigneten Schlüsselbild beginnen.
+
+Ausgabe
+
+Video    MP4, MKV, MOV, WebM, AVI, M4V, TS, FLV, WMV, MPG, OGV
+Audio    MP3, WAV, FLAC, M4A, AAC, OGG, Opus, AIFF, WMA, AC3, ALAC, MKA
+Bild     PNG, JPG, WebP, AVIF, BMP, TIFF, GIF, animiertes WebP, APNG,
+         TGA, JP2, QOI, EXR, PPM, PCX, ICO
+ALAC wird in einer M4A-Datei gespeichert. ICO erzeugt 256 × 256 Pixel.
+
+Hardware
+
+Beim Start testet Luma für H.264, HEVC und AV1 die verfügbaren
+Video-Encoder von NVIDIA (NVENC), AMD (AMF) und Intel (Quick Sync).
+Im Zahnradmenü siehst du die Ergebnisse. Die Automatik wiederholt
+fehlgeschlagene GPU-Aufträge bei Bedarf auf der CPU. Bei einer festen
+Auswahl meldet Luma Fehler direkt. „Nur CPU“ nutzt Software-Encoder.
+Decodierung und Filter laufen in dieser Version auf der CPU.
+Apple Metal steht unter Windows nicht zur Verfügung.
+
+Grenzen und lokale Daten
+
+• Luma verwendet die erste Bild- und Tonspur. Weitere Spuren, Untertitel
+  und Anhänge werden nicht übernommen. Die Bildhöhe bzw. -breite kann
+  auch vergrößert werden. Bei einigen Videoformaten sind gerade Maße
+  erforderlich. Klassische Videoausgabe ist für SDR ausgelegt.
+• Die Eingaben hängen von den Decodern des mitgelieferten FFmpeg ab.
+  Kameraspezifische RAW-Dateien, HEIC-Varianten und Projektdateien
+  sind nicht durchgängig lesbar. Geschützte Inhalte werden nicht
+  entschlüsselt. Ein Foto allein liefert keine Tonspur.
+• Die Warteschlange und der Verlauf gelten für die laufende Sitzung.
+  Deine Vorgaben, das zuletzt gewählte Profil und der Zielordner stehen
+  in %LOCALAPPDATA%\LumaConverter\settings.json. Die App verarbeitet
+  Dateien lokal. Nutze für sensible Dateien einen lokalen Zielordner.
+• „Abbrechen“ stoppt den aktuellen Auftrag und behält die übrigen
+  Einträge. Fertige Dateien bleiben erhalten.
+
+Komponenten und Quellcode
+
+FFmpeg und FFprobe 9.1 stammen aus dem Windows-Essentials-Paket von
+https://www.gyan.dev/ffmpeg/builds/ (GPL v3). Details und Lizenz stehen
+in FFmpeg-README.txt und FFmpeg-LICENSE.txt. Quellstand des mitgelieferten Builds
+https://github.com/FFmpeg/FFmpeg/commit/74e4393595
